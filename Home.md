@@ -12,7 +12,7 @@ Installation:
 * [Get Started with XNAT and DAX](DAX-installation)
 
 Executables and tools:
-* [DAX executables: how it works?](DAX-tools)
+* [DAX executables: how it works?](DAX-Executables)
 * [Xnat tools in DAX](XNAT-tools)
 
 Writing python files used by DAX:
