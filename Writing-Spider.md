@@ -1,0 +1,220 @@
+# Writing a spider.py
+
+### Table of Contents:
+1. [Naming conventions for Spider](#naming-conventions-for-spider)
+2. [How to write a spider?](#how-to-write-a-spider)
+3. [GenerateSpiderTemplate](#generatespidertemplate)
+3. [Spider class methods](#spider-class-methods)
+ 1. [init method](#init-method)
+ 2. [download method](#download-method)
+ 3. [upload methods](#upload-methods)
+ 4. [Parse_args](#parse_args)
+
+------
+
+## Naming conventions for Spider
+
+------
+
+Any spider should be name: "__Spider_ProcName_vX_Y_Z.py__" where the ProcName will refer to the process you are running. 
+
+Example: Spider_dtiQA_v2_0_0.py for dtiQA process, version X=2 Y=0 Z=0.
+
+The assessor label on XNAT are named with the ProcName and version X like: Project-x-subject-x-session-x-scan-x-dtiQA_v2, in this case, dtiQA_v2 is the proctype.
+
+To understand the versioning system X_Y_Z, you can follow this webpage http://semver.org .
+* X is for major version when you make incompatible API changes.
+* Y is for minor version when you add functionality in a backwards-compatible manner.
+* Z is for patch version when you make backwards-compatible bug fixes.
+
+__What does that mean?__
+
+This means that any new spider with a version X different will be a new assessor on XNAT. Any changes on Y or Z will not create a new assessor. You will need to rerun the assessor if you want to have the new changes. You can specify the version of the spider in the processor.
+
+Use X=0 for development and go to version X=1 for production. "1.0.0" is the first version for production mode. If no _vX_Y_Z, we assume that it's "1.0.0".
+
+------
+
+## How to write a spider?
+
+------
+
+A spider was originally a python script crawling on a XNAT project and running a process. With time, it evolved to a python script to execute a process on one session or one scan from XNAT. Now, it's a class derived from the class programmed in DAX (Scan Spider or Session Spider). It possesses different methods that will be listed at the end of this tutorial
+
+It's divided in three parts:
+
+* download inputs data from XNAT
+* run a process (matlab/ants/niftireg/...)
+* save the output to be upload to XNAT
+
+The first spiders were putting all the code in the main function. Since August 2014, the spider are following a specific template. Each spider was divided into three functions:
+
+* pre_run()
+* run()
+* finish()
+
+where: 
+* pre_run() downloads the data from XNAT. Use XnatUtils methods to interact with XNAT.
+* run() runs the process (matlab or others)
+* finish() copies the data from your output folder to a Upload folder specify in your configuration file (.bashrc). To upload, you will need to use dax_upload. An other solution is to use Xnatupload and create the proper csv.
+
+The easiest way to start your spider is to use the executable GenerateSpiderTemplate from DAX. See below for more explanations.
+
+------
+
+## GenerateSpiderTemplate
+
+------
+
+GenerateSpiderTemplate is an executable present in DAX package under dax/dax_tools/. You can call it from the terminal to generate the template of your future spider. See below for the help and the options:
+
+     XXXXX@XXXXX:~$ GenerateSpiderTemplate -h
+     usage: make_preview_xnat [-h] -n NAME -v VERSION -a AUTHOR -e EMAIL -p PURPOSE
+                              [-c] [-d DIRECTORY]
+
+     Generates snapshots/preview for the scans for all subjects in a project.
+
+     optional arguments:
+       -h, --help    show this help message and exit
+       -n NAME       Name for Spider. E.G: fMRIQA.
+       -v VERSION    Spider version (format: X.Y.Z). E.G: 1.0.0
+       -a AUTHOR     Author name.
+       -e EMAIL      Author email address.
+       -p PURPOSE    Spider purpose.
+       -c            Use Scan type Spider.
+       -d DIRECTORY  Directory where the spider file will be generated. Default:
+                     current directory.
+
+From the template, you can fill the different functions to finalise your spider.
+
+------
+
+## Spider class methods:
+
+------
+
+### init method:
+
+"______init______" method to initialise the parameters for the class:
+
+* param spider_path: spider file path
+* param jobdir: directory for temporary files
+* param xnat_project: project ID on XNAT
+* param xnat_subject: subject label on XNAT
+* param xnat_session: experiment label on XNAT
+* param xnat_host: host for XNAT if not set in environment variables
+* param xnat_user: user for XNAT if not set in environment variables
+* param xnat_pass: password for XNAT if not set in environment variables
+* param suffix: suffix to the assessor creation
+
+Scan spider class possesses one more parameter:
+
+* param xnat_scan: scan ID on XNAT (if running on a specific scan)
+
+When you create your own "______init______" function, you will start with those parameters and you can add several new ones depending on your need.
+
+------
+
+### download method:
+
+To download data from XNAT, you can use the build in method "__download__" that will take the obj_label (scan ID or assessor label), the resource name, and a folder where the data will be download. It will return a python list with the file paths of all the files downloaded.
+
+    download(self, obj_label, resource, folder):
+    """
+       Return a python list of the files downloaded for the resource on the scan
+       example:
+          download(scan_id, "DICOM", "/Users/test")
+         or
+          download(assessor_label, "DATA", "/Users/test")
+   
+      :param obj_label: xnat object label (scan ID or assessor label) 
+      :param resource: folder name under the xnat object
+      :param folder: download directory
+      :return: python list of files downloaded
+    """
+
+------
+
+### upload methods:
+
+#### upload
+
+To upload data from XNAT, you can use the build in method "__upload__" that will take the path to your folder or file and the resource name under which the data will be upload.
+
+    upload(self, fpath, resource):
+    """
+       upload files to the queue on the cluster to be upload to XNAT by DAX pkg
+       E.g:
+          spider.upload("/Users/DATA/", "DATA")
+          spider.upload("/Users/stats_dir/statistical_measures.txt", "STATS")
+       
+       :param fpath: path to the folder/file to be uploaded
+       :param resource: folder name to upload to on the assessor
+    """
+
+WARNING: when it says upload, it will copy the data to the queue folder for dax. You can then use dax_upload to upload the data.
+
+#### upload_dict
+
+You can also use the second build in method "__upload_dict__" that will take a python dictionary to define the path to your folder or file and the resource name associated under which the data will be upload.
+
+    upload_dict(self, files_dict):
+    """
+       upload files to the queue on the cluster to be upload to XNAT by DAX pkg
+       following the files python dictionary: {resource_name : fpath}
+       E.g:
+           fdict = {"DATA" : "/Users/DATA/", "PDF": "/Users/PDF/report.pdf"}
+           spider.upload_dict(fdict)
+       
+       :param files_dict: python dictionary containing the pair resource/fpath
+    """
+
+WARNING: when it says upload, it will copy the data to the queue folder for dax. You can then use dax_upload to upload the data.
+
+------
+
+### Parse_args
+
+The last thing to discuss is the "__parse_args()__" function in your spider file. From the GenerateSpiderTemplate, in the file that it generated, you should see this function:
+
+    def parse_args():
+        '''
+        Argument parser for the spider input variables
+        by default:
+            -p       : proj_label
+            -s       : subj_label
+            -e       : sess_label
+            -d       : temp_dir
+            --suffix : suffix
+            --host   : host
+            --user   : user
+            -c       : scan_label
+
+        :return: argument parser object created by parse_args()
+        '''
+        from argparse import ArgumentParser
+        ap = spiders.get_scan_argparser("fMRIQA", "Perform a QA on fMRI data using spm and matlab.")
+
+        #
+        # ADD YOUR OTHER OPTIONS FOR THIS SPECIFIC SPIDER 
+        # example to add one options:
+        # ap.add_argument("--option", dest="option_id", default=None, help="Option description.", required=True)
+        #
+        
+        return ap.parse_args()
+
+The method "__spiders.get_scan_argparser__" will add all the default arguments you need for a scan spider. If you create a session spider, you will have "__spiders.get_session_argparser__". You can add after this like in the example different arguments that your spider will need.
+
+The default arguments for the spider are listed below:
+
+* proj_label: project label using the option -p
+* subj_label: subject label using the option -s
+* sess_label: session label using the option -e
+* temp_dir: temporary directory for data using the option -d
+* suffix: suffix for the assessor name (by default nothing using the option --suffix
+* host: host for the XNAT server if not set in your .bashrc using the option --host
+* user: username for the XNAT if not set in your .bashrc using the option --user
+
+In the case of a scan spider, you will have as well the following argument:
+
+* scan_label: scan label using the option -c
