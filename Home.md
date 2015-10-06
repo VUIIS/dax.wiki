@@ -12,7 +12,7 @@ Installation:
 * [Get Started with XNAT and DAX](DAX-installation)
 
 Executables and tools:
-* [DAX executables: how it works?](dax_tools)
+* [DAX executables: how it works?](DAX-tools)
 * [Xnat tools in DAX](xnat_tools)
 
 Download/Upload to XNAT:
