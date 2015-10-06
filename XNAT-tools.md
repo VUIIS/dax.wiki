@@ -1,4 +1,3 @@
-# Xnat tools 
 
 ### Table of Contents:
 1. [List of the tools](#list-of-the-tools)
