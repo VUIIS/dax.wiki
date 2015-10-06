@@ -1,6 +1,3 @@
-# Writing a processor.py
-
-------
 
 ## What is a processor?
 
