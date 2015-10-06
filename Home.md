@@ -16,7 +16,7 @@ Executables and tools:
 * [Xnat tools in DAX](XNAT-tools)
 
 Writing python files used by DAX:
-* [Writing a spider.py](writing_spider)
+* [Writing a spider.py](Writing-Spider)
 * [Writing a processor.py](writing_processor)
 * [Writing a module.py](writing_module)
 * [Writing a settings file](writing_settingsfile)
