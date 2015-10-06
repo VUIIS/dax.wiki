@@ -13,7 +13,7 @@ Installation:
 
 Executables and tools:
 * [DAX executables: how it works?](DAX-tools)
-* [Xnat tools in DAX](xnat_tools)
+* [Xnat tools in DAX](XNAT-tools)
 
 Download/Upload to XNAT:
 * [Download data from XNAT](xnat_download)
