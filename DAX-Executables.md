@@ -1,4 +1,3 @@
-# Dax Executables 
 
 ### Table of Contents:
 1. [DAX package](#dax-package)
