@@ -1,4 +1,3 @@
-# Writing a spider.py
 
 ### Table of Contents:
 1. [Naming conventions for Spider](#naming-conventions-for-spider)
