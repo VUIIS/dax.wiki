@@ -15,30 +15,42 @@ Prerequisites:
 
   3) Remove default FreeSurfer files if installed:
 
-    rm -r ${XNAT_HOME}/plugin-resources/project-skeletons/xnat/src/schemas/fs
-    rm -r ${XNAT_HOME}/projects/xnat/src/schemas/fs
-    rm -r ${XNAT_HOME}/deployments/xnat/src/schemas/fs
-    # also need to delete FS files from tomcat webapps directory if already deployed
-  
+~~~~~~~
+[root@xnat-server ~]#rm -r ${XNAT_HOME}/plugin-resources/project-skeletons/xnat/src/schemas/fs
+[root@xnat-server ~]#rm -r ${XNAT_HOME}/projects/xnat/src/schemas/fs
+[root@xnat-server ~]#rm -r ${XNAT_HOME}/deployments/xnat/src/schemas/fs
+# also need to delete FS files from tomcat webapps directory if already deployed
+~~~~~~~
   4) Add modules
 
-    cd ${XNAT_HOME}
-    mkdir modules
-    # file to copy: fs_module.jar & proc_module.jar
-    cp jar_files/*.jar ${XNAT_HOME}/modules/  # copy the jar files to your "modules" folder
- 
+~~~~~~~
+[root@xnat-server ~]#cd ${XNAT_HOME}
+[root@xnat-server ~]#mkdir modules
+~~~~~~~
+
+Copy the files from dax/xnat_modules/jar_files: fs_module.jar & proc_module.jar
+~~~~~~~
+[root@xnat-server ~]#cp fs_module.jar ${XNAT_HOME}/modules/
+[root@xnat-server ~]#cp proc_module.jar ${XNAT_HOME}/modules/
+~~~~~~~ 
+
 The jar_files folder is located in dax package at the path dax/dax/xnat_modules/jar_files. You can download the files from github repository: https://github.com/VUIIS/dax .
 
   5) Run xnat update
 
-    cd ${XNAT_HOME}
-    bin/update -Ddeploy=true
+~~~~~~~
+[root@xnat-server ~]#cd ${XNAT_HOME}
+[root@xnat-server ~]#bin/update -Ddeploy=true
+~~~~~~~
 
   6) Run sql update
 
-    cd ${XNAT_HOME}/deployments/xnat/
+~~~~~~~
+[root@xnat-server ~]#cd ${XNAT_HOME}/deployments/xnat/
+[root@xnat-server ~]#psql -d xnat -f sql/xnat-update.sql
+~~~~~~~
 
-    psql -d xnat -f sql/xnat-update.sql
+Change "xnat" by your server-name.
 
   7) Start tomcat
 
