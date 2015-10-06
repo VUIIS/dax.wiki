@@ -19,8 +19,10 @@ Prerequisites:
 [root@xnat-server ~]#rm -r ${XNAT_HOME}/plugin-resources/project-skeletons/xnat/src/schemas/fs
 [root@xnat-server ~]#rm -r ${XNAT_HOME}/projects/xnat/src/schemas/fs
 [root@xnat-server ~]#rm -r ${XNAT_HOME}/deployments/xnat/src/schemas/fs
-# also need to delete FS files from tomcat webapps directory if already deployed
 ~~~~~~~
+
+You also need to delete FS files from tomcat webapps directory if already deployed.
+
   4) Add modules
 
 ~~~~~~~
