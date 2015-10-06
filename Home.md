@@ -9,7 +9,7 @@ WARNING: most of the code in the pipeline assume that you have the two data type
 ## Tutorials
 Installation:
 * [Install the data types on XNAT](DAX-XNAT-Data-types-Installation)
-* [Get Started with XNAT and DAX](dax_installation)
+* [Get Started with XNAT and DAX](DAX-installation)
 
 Executables and tools:
 * [DAX executables: how it works?](dax_tools)
