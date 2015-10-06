@@ -1,5 +1,3 @@
-# Tutorial to install the two data-types used by DAX to your XNAT installation
--------
 
 ## Installation of fs:fsData and proc:genProcData 
 
