@@ -15,10 +15,6 @@ Executables and tools:
 * [DAX executables: how it works?](DAX-tools)
 * [Xnat tools in DAX](XNAT-tools)
 
-Download/Upload to XNAT:
-* [Download data from XNAT](xnat_download)
-* [Upload data to XNAT](xnat_upload)
-
 Writing python files used by DAX:
 * [Writing a spider.py](writing_spider)
 * [Writing a processor.py](writing_processor)
