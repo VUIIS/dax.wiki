@@ -60,14 +60,16 @@ The jar_files folder is located in dax package at the path dax/dax/xnat_modules/
 
   3) click Setup Additional Data Type
 
-  4) for fs:fsData -- choose fs:fsData
+  4) for fs:fsData 
 
-   4.a) Add to the fields:
+   4.a) select fs:fsData and valid without adding anything at first. 
+
+   4.b) Come back to the new types and edit the fields:
 
       enter "FreeSurfer" in both Singular Name and Plural Name field
       enter "FS" in Code field
 
-   4.b) Add to "Available Report Actions" delete if you want to be able to delete assessor with the following values:
+   4.c) Edit the "Available Report Actions" by adding delete if you want to be able to delete assessor with the following values:
 
       Remove Name: delete
       Display Name: Delete
@@ -79,16 +81,18 @@ The jar_files folder is located in dax package at the path dax/dax/xnat_modules/
       Additional Parameters:
       Sequence: 4
 
-   4.c) click submit and then accept defaults for subsequent screens
+   4.d) click submit and then accept defaults for subsequent screens
 
   5) for proc:genProcData
 
-   5.a) Add to the fields:
+   5.a) select proc:genProcData and valid without adding anything at first. 
+
+   5.b) Come back to the new types and edit the fields:
 
       enter "Processing" in both Singular Name and Plural Name field
       enter "Proc" in Code field
 
-   5.b) Add to "Available Report Actions" delete if you want to be able to delete assessor with the following values:
+   5.c) Edit the "Available Report Actions" by adding delete if you want to be able to delete assessor with the following values:
 
       Remove Name: delete
       Display Name: Delete
@@ -100,6 +104,6 @@ The jar_files folder is located in dax package at the path dax/dax/xnat_modules/
       Additional Parameters:
       Sequence: 4
 
-   5.c) click submit and then accept defaults for subsequent screens
+   5.d) click submit and then accept defaults for subsequent screens
 
 You are now ready to use the two assessors fs:fsData and proc:genProcData
