@@ -40,7 +40,7 @@ The jar_files folder is located in dax package at the path dax/dax/xnat_modules/
 
 ~~~~~~~
 [root@xnat-server ~]#cd ${XNAT_HOME}
-[root@xnat-server ~]#bin/update -Ddeploy=true
+[root@xnat-server ~]#bin/update.sh -Ddeploy=true
 ~~~~~~~
 
   6) Run sql update
@@ -50,7 +50,7 @@ The jar_files folder is located in dax package at the path dax/dax/xnat_modules/
 [root@xnat-server ~]#psql -d xnat -f sql/xnat-update.sql
 ~~~~~~~
 
-Change "xnat" by your server-name.
+Change "xnat" by your xnat.project.name.
 
   7) Start tomcat
 
