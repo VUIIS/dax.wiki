@@ -1,4 +1,3 @@
-![](https://github.com/VUIIS/dax/docs/images/dax_logo.png)
 
 # DAX: Distributed Automation on XNAT - tutorials
 
