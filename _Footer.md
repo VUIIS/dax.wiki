@@ -1,1 +1,0 @@
-[[https://github.com/VUIIS/dax/blob/master/docs/images/dax_logo.png]]
