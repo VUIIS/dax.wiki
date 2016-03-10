@@ -1,3 +1,5 @@
+![dax_logo](https://github.com/dax_logo.png)
+
 # DAX: Distributed Automation on XNAT - tutorials
 
 ## What is DAX?
