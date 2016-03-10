@@ -1,4 +1,4 @@
-![dax_logo](https://github.com/VUIIS/dax/tree/master/docs/images/dax_logo.png)
+![](https://github.com/VUIIS/dax/tree/master/docs/images/dax_logo.png)
 
 # DAX: Distributed Automation on XNAT - tutorials
 
