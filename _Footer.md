@@ -1,1 +1,1 @@
-![](https://github.com/VUIIS/dax/docs/images/dax_logo.png)
+[[https://github.com/VUIIS/dax/docs/images/dax_logo.png]]
