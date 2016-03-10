@@ -1,4 +1,4 @@
-DAX Logo:            [[https://github.com/VUIIS/dax/blob/master/docs/images/dax_logo.png]]
+\t\t\t[[https://github.com/VUIIS/dax/blob/master/docs/images/dax_logo.png]]
 ***
 
 # DAX: Distributed Automation on XNAT - tutorials
