@@ -2,7 +2,8 @@
 
 ### Table of Contents:
 1. [What is dax_setup?](#what-is-dax_setup)
-2. [DAX setup](#setting-up-dax-for-the-cluster)
+2. [Setting up XNAT credentials] (#setting-up-xnat-credentials)
+3. [DAX setup](#setting-up-dax-for-the-cluster)
  1. [Admin section](#admin)
  2. [Cluster section](#cluster)
  3. [Redcap section](#redcap)
@@ -13,7 +14,15 @@
 
 Dax package contains different executables that we separated in three categories: dax-tools, xnat-tools and freesurfer-tools. Each of them are related respectively to DAX (run the cluster executables), XNAT (download/upload data, interaction with XNAT), and Freesurfer (working with freesurfer xsitype developped by Vanderbilt). 
 
-Dax requires some variables to run depending on the purpose you want to use it for. If you only want to have access to the Xnat-tools and FreeSurfer-tools, you can set dax to the default setup. If you want to use it for the cluster, follow the tutorial bellow that will explain each section in the setup and each variables.
+Dax requires some variables to be set on your computer, depending on the purpose you want to use it for. If you only want to have access to the Xnat-tools and FreeSurfer-tools, you can set dax to the default setup. If you want to use it for the cluster, follow the tutorial bellow that will explain each section in the setup and each variables.
+
+## Setting up XNAT credentials
+
+You will need to setup your credentials to be able to use the different executables and connect to XNAT via Rest API calls. dax_setup will ask you to enter the host for XNAT (http(s)://xnat-url), your username, and your password. Please run the following command to set up the variables on the terminal you are using:
+
+    source ~/.xnat_profile
+
+This command line should be add to your ~/.bash_profile by dax_setup.
 
 ## Setting up Dax for the cluster
 
