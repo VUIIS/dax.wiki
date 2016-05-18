@@ -14,6 +14,9 @@ Installation:
 * [Install the data types on XNAT](DAX-XNAT-Data-types-Installation)
 * [Get Started with XNAT and DAX](DAX-installation)
 
+Set-up:
+* [Set-up dax for cluster use](DAX-Set-up)
+
 Executables and tools:
 * [DAX executables: how it works?](DAX-Executables)
 * [Xnat tools in DAX](XNAT-tools)
