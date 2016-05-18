@@ -71,28 +71,28 @@ In the case you want to use your own templates, you can write them on different 
    
  E.G: 
      
-     #!/bin/bash
-     #$ -S /bin/sh
-     #$ -M ${job_email}
-     #$ -m ${job_email_options}
-     #$ -l h_rt=${job_walltime}
-     #$ -l tmem=${job_memory}M
-     #$ -l h_vmem=${job_memory}M
-     #$ -l tscratch=10G
-     #$ -o ${job_output_file}
-     #$ -pe smp ${job_ppn}
-     #$ -j y
-     #$ -cwd
-     #$ -V
-     uname -a # outputs node info (name, date&time, type, OS, etc)
-     export ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS=${job_ppn} #set the variable to use only good amount of ppn
-     export XNAT_HOST=${xnat_host}
-     SCREEN=$$$$$$$$
-     echo 'Screen display number for xvfb-run' $SCREEN
-     echo 'Setting HOST for XNAT to: ' $XNAT_HOST
-     xvfb-run --wait=5 -a -e /tmp/xvfb_$SCREEN.err -f /tmp/xvfb_$SCREEN.auth --server-num=$SCREEN --server-args="-screen 0 1920x1200x24 -ac +extension GLX" ${job_cmds}
+    #!/bin/bash
+    #$ -S /bin/sh
+    #$ -M ${job_email}
+    #$ -m ${job_email_options}
+    #$ -l h_rt=${job_walltime}
+    #$ -l tmem=${job_memory}M
+    #$ -l h_vmem=${job_memory}M
+    #$ -l tscratch=10G
+    #$ -o ${job_output_file}
+    #$ -pe smp ${job_ppn}
+    #$ -j y
+    #$ -cwd
+    #$ -V
+    uname -a # outputs node info (name, date&time, type, OS, etc)
+    export ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS=${job_ppn} #set the variable to use only good amount of ppn
+    export XNAT_HOST=${xnat_host}
+    SCREEN=$$$$$$$$
+    echo 'Screen display number for xvfb-run' $SCREEN
+    echo 'Setting HOST for XNAT to: ' $XNAT_HOST
+    xvfb-run --wait=5 -a -e /tmp/xvfb_$SCREEN.err -f /tmp/xvfb_$SCREEN.auth --server-num=$SCREEN --server-args="-screen 0 1920x1200x24 -ac +extension GLX" ${job_cmds}
 
-After creating those files, you can answer the following questions in dax_setup:
+After generating those files, you can answer the following questions in dax_setup:
 
 1) "What command is used to submit your batch file? [e.g., qsub, sbatch] : "   -> Specify the command you use to submit a job on the cluster. E.g: qsub
 
