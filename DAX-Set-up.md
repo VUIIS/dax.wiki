@@ -70,7 +70,8 @@ In the case you want to use your own templates, you can write them on different 
  - job_template.txt to specify the PBS template to use for the job submission.
    
  E.G: 
-     
+
+
     #!/bin/bash
     #$ -S /bin/sh
     #$ -M ${job_email}
