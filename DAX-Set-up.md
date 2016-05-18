@@ -68,7 +68,9 @@ In the case you want to use your own templates, you can write them on different 
  - cmd_get_job_walltime.txt to specify the bash command on your cluster to get the job walltime used at the end of a job.
  - cmd_get_job_node.txt to specify the bash command on your cluster to get the node used to run the job.
  - job_template.txt to specify the PBS template to use for the job submission.
-   E.G: 
+   
+ E.G: 
+     
      #!/bin/bash
      #$ -S /bin/sh
      #$ -M ${job_email}
