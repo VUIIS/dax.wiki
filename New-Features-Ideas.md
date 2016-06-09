@@ -21,11 +21,11 @@ Like Nipype introduced graphs to represent the link between the workflow/interfa
 
 E.G: Simple
 
-[[https://github.com/VUIIS/dax/blob/master/docs/images/graph_simple.png]]
+![graph_simple.png](/Users/byvernault/Desktop/graph_simple.png)
 
 E.G: Nipype example more complex
 
-[[https://github.com/VUIIS/dax/blob/master/docs/images/nipype_example.png]]
+![nipype_example.png](/Users/byvernault/Desktop/nipype_example.png)
 
 ### Xnatextractstats
 
