@@ -19,6 +19,8 @@ Going from there, the next step will be to implement the same principle to a pro
 
 Like Nipype introduced graphs to represent the link between the workflow/interfaces, we could generate a graph on a project bases that will display from a Settings file what is the graph showing the processes plan running on the project. By using the processors, we could show what are the inputs/outputs of each processor on XNAT and how they are related together.
 
+See Nipype examples of graph: http://nipype.readthedocs.io/en/latest/interfaces/generated/nipype.workflows.dmri.fsl.dti.html 
+
 ### Xnatextractstats
 
 A lot of nice tools have been written inside dax. It took some times to create them but their are now part of all the command we run everyday to access/upload/download/manage data on XNAT.
