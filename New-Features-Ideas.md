@@ -17,15 +17,7 @@ Going from there, the next step will be to implement the same principle to a pro
 
 ### Graphical display of processor
 
-Like Nipype introduced graphs to represent the link between the workflow/interfaces, we could generate a graph on a project bases that will display from a Settings file what is the graph showing the processes plan running on the project. By using the processors, we could show what are the inputs/outputs of each processor on XNAT and how they are related together:
-
-E.G: Simple
-
-![graph_simple.png](/Users/byvernault/Desktop/graph_simple.png)
-
-E.G: Nipype example more complex
-
-![nipype_example.png](/Users/byvernault/Desktop/nipype_example.png)
+Like Nipype introduced graphs to represent the link between the workflow/interfaces, we could generate a graph on a project bases that will display from a Settings file what is the graph showing the processes plan running on the project. By using the processors, we could show what are the inputs/outputs of each processor on XNAT and how they are related together.
 
 ### Xnatextractstats
 
