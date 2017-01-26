@@ -11,13 +11,15 @@ At the XNAT Workshop 2016, we saw a lot of new features really nice with XNAT 1.
 
 ### Simple Spiders / Processors
 
-After meeting some of the folks at the workshop, we realised that people like the idea behind our package but it might be difficult to generate pipelines and especially share it with the community. We are working on a simple spiders that will allow a user to create a spider wrapper for their executable by specifying in a csv/json format the input/output for their pipeline. We are almost ready to add this feature. 
+After meeting some of the folks at the workshop, we realised that people like the idea behind our package but it might be difficult to generate pipelines and especially share it with the community. We are working on a simple spiders that will allow a user to create a spider wrapper for their executable by specifying in a csv/json format the input/output for their pipeline. We are almost ready to add this feature.
+
+Some updates on this: we are currently working on editing the AutoSpider and making them more robust and easier to generate/deploy. When the branch new_auto_spider is merged, this feature will be ready. A tutorial will be added to this wiki.
 
 Going from there, the next step will be to implement the same principle to a processor. 
 
 ### Graphical display of processor
 
-Like Nipype introduced graphs to represent the link between the workflow/interfaces, we could generate a graph on a project bases that will display from a Settings file what is the graph showing the processes plan running on the project. By using the processors, we could show what are the inputs/outputs of each processor on XNAT and how they are related together.
+Like Nipype introduced graphs to represent the link between the workflow/interfaces, we could generate a graph on a project bases that will display from a Settings file the processes plan running on the project. By using the processors, we could show what are the inputs/outputs of each processor on XNAT and how they are related together.
 
 See Nipype examples of graph: http://nipype.readthedocs.io/en/latest/interfaces/generated/nipype.workflows.dmri.fsl.dti.html 
 
@@ -42,3 +44,5 @@ It's just an idea for now but we are definitely going to look into this.
 ### Dax serially
 
 Last thing the community asked was about running dax without a cluster. We never though about it since we are running a lot of jobs and without a cluster, it's difficult and will take a really long time. However, it seems to be something that could be nice to allow if the user wants to run N processes that takes 20mins on his computer for a project during the night. We have to think about this and probably using the dax_setup to know if we have a cluster available or not (if the user sets it up). We could also later add multi-proc (several processing running at the same time) via the python package used in dax_manager.
+
+==> For this feature, we added some new features in the code that will check if the qsub command is present on your computer. If it is not, dax_launch will the jobs serially on your computer and waiting for one to finish before going to the next one. The next step will be to add a multi-proc options to be able for example to submit several jobs on your local computer via subprocess. 
