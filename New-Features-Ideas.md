@@ -13,9 +13,9 @@ At the XNAT Workshop 2016, we saw a lot of new features really nice with XNAT 1.
 
 After meeting some of the folks at the workshop, we realised that people like the idea behind our package but it might be difficult to generate pipelines and especially share it with the community. We are working on a simple spiders that will allow a user to create a spider wrapper for their executable by specifying in a csv/json format the input/output for their pipeline. We are almost ready to add this feature.
 
-==> we are currently working on editing the AutoSpider and making them more robust and easier to generate/deploy. When the branch new_auto_spider is merged, this feature will be ready. A tutorial will be added to this wiki.
-
 Going from there, the next step will be to implement the same principle to a processor by using YAML. Same thing about settings file and dax_manager. 
+
+==> We are almost ready for that. AutoProcessor has been implemented and in the PR auto_processor. AutoSpider is already part of DAX.
 
 ### Graphical display of processor
 
