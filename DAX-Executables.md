@@ -145,9 +145,7 @@ __dax_test__ allows the user to test his scripts before pushing them to producti
 
 ### dax_setup or dax setup
 
-__dax_setup__ will set dax on your computer. It will allow you to change your dax_settings that are saved in ~/.dax_settings.ini. It will also allow you to edit the settings for your cluster (SGE, SLURM, etc...). Look into  [Set-up dax for cluster use](DAX-Set-up).
-
-If you don't use __dax_manager__, you can forget about this section. You can also forget about __code_path__ section since it's not fully operational. 
+__dax_setup__ will set dax on your computer. It will allow you to change your dax_settings that are saved in ~/.dax_settings.ini. It will also allow you to edit the settings for your cluster (SGE, SLURM, etc...). Look into  [Set-up dax for cluster use](DAX-Set-up). 
 
 ------
 
