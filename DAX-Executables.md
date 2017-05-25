@@ -1,15 +1,17 @@
 
 ### Table of Contents:
 1. [DAX package](#dax-package)
-  [How does it work?](#how-does-it-work)
-  [dax settings](#dax-settings)
-  [How to write a ProjectSettings.py file](#how-to-write-a-projectsettings-file)
+      1. [How does it work?](#how-does-it-work)
+      2. [dax settings](#dax-settings)
+      3. [How to write a ProjectSettings.py file](#how-to-write-a-projectsettings-file)
 2. [DAX executables documentation](#dax-executables-documentation)
-  [dax_build](#dax_build)
-  [dax_update_tasks](#dax_update_tasks)
-  [dax_launch](#dax_launch)
-  [dax_upload](#dax_upload)
-  [dax_manager](#dax_manager)
+      1. [dax_build](#dax_build-or-dax-build)
+      2. [dax_update_tasks](#dax_update_tasks-or-dax-upload)
+      3. [dax_launch](#dax_launch-or-dax-launch)
+      4. [dax_upload](#dax_upload-or-dax-upload)
+      5. [dax_test](#dax_test-or-dax-test)
+      6. [dax_setup](#dax_setup-or-dax-setup)
+      7. [dax_manager](#dax_manager)
 
 ------
 
@@ -33,7 +35,7 @@ DAX consists of three main executables that communicates with an XNAT system to 
 
 Inside the package DAX, there is a dax_settings.py file. This file contains variables that can be set by the user such as the commands used by your cluster, the different paths (the upload directory, root job, etc...), email settings, or REDCap settings for dax_manager. 
 
-By default, the package is set to use the settings used by Vanderbilt University. It's set for SLURM cluster.
+By default, the package is set to use the settings used by Vanderbilt University. It's set for SLURM cluster. You can edit those settings via the executable dax setup or dax_setup.
 
 ------
 
@@ -48,11 +50,43 @@ Two of the DAX executables will need a ProjectSettings.py file to run. This file
 ------
 
 The main executables in the DAX package are:
-* dax_build
-* dax_update_tasks
-* dax_launch
-* dax_upload
+* dax_build or dax build
+* dax_update_tasks or dax update
+* dax_launch or dax launch
+* dax_upload or dax upload 
 * dax_manager
+* dax_test or dax test
+* dax_setup or dax setup
+
+We merged all those executables recently into one executable called dax. If you print the help, you will see:
+
+```
+dax --help
+usage: dax [-h] {build,launch,update,upload,test,setup} ...
+
+Main python executable service for dax.
+
+positional arguments:
+  {build,launch,update,upload,test,setup}
+                        dax commands
+    build               Builds all sessions scans and assessors data (create
+                        assessors/create inputs: e.g: generate NIFTI).
+    launch              Launch all tasks that need to run (NEED_TO_RUN).
+    update              Updates tasks status for open tasks
+                        (NEED_INPUTS/JOB_RUNNIN/JOB_FAILED/READY_TO_COMPLETE)
+    upload              Upload all processes run through dax back to XNAT from
+                        the queue folder
+                        </Users/byvernault/data/RESULTS_XNAT_SPIDER>
+    test                Test any dax files that the user created
+                        (processor.py/module.py/settings.py or yaml files for
+                        AutoProcessor)
+    setup               Setup dax on your computer.
+
+optional arguments:
+  -h, --help            show this help message and exit
+```
+
+Each command corresponds to the same executable dax_{command}.
 
 See image below to understand the role of each executable:
 
@@ -60,13 +94,13 @@ See image below to understand the role of each executable:
 
 ------
 
-### dax_build
+### dax_build or dax build
 
 __dax_build__ will build all the projects in your ProjectSettings.py file. It will check each sessions of your project and run the different modules to generate raw images (e.g: converting dicom to nifti, generating preview, extracting physlog, etc...) and generates the assessors from the processors set in the ProjectSettings.py file.
 
 ------
 
-### dax_update_tasks
+### dax_update_tasks or dax update
 
 __dax_update_tasks__ is looking only into assessors for all the projects in your ProjectSettings.py file. It will get the list of all the assessors that are "open", meaning with a status from the list below and update each assessors status. 
 
@@ -79,17 +113,39 @@ Open assessors status:
 
 ------
 
-### dax_launch
+### dax_launch or dax launch
 
 It will submit jobs to the cluster for each assessors that have the status NEED_TO_RUN. 
 
 ------
 
-### dax_upload
+### dax_upload or dax upload
 
 Each job on the cluster will not upload data directly to XNAT but copies the data to a temporary folder on the computer (configured in DAX_settings.py).
 
 __dax_upload__ will read each processed data from this folder and will upload them on XNAT under an assessor that was previously created by dax_build
+
+You can create a csv/json/py file to define which project you want to upload to which XNAT in case you are using several XNAT instances with different projects. Here is an example:
+
+upload_settings.py
+```
+host_projects = [{'host':'http://cmic-xnat.cs.ucl.ac.uk', 'username':None, 'password':None, 'projects':['ADNI_N', 'prion', 'Prisma_upgrade', 'DIAN', 'DIAN_SP']},
+                 {'host':'https://epinav-xnat.cs.ucl.ac.uk', 'username':None, 'password':None, 'projects':['IMPLAN']},
+		 {'host':'https://qs-controls.cs.ucl.ac.uk', 'username':None, 'password':None, 'projects':['control_HD', 'control_DRC']},
+		 {'host':'https://prostate-xnat.cs.ucl.ac.uk', 'username':None, 'password': None, 'projects': ['PICTURE', 'INNOVATE', 'VERDICT', 'HandN']}]
+```
+
+------
+
+### dax_test or dax test
+
+__dax_test__ allows the user to test his scripts before pushing them to production. The script can test a processo, a module, a settings file. It will run the different executable (build, launch, update to check that everything works fine.
+
+------
+
+### dax_setup or dax setup
+
+__dax_setup__ will set dax on your computer. It will allow you to change your dax_settings that are saved in ~/.dax_settings.ini. It will also allow you to edit the settings for your cluster (SGE, SLURM, etc...).
 
 ------
 
