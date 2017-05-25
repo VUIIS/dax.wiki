@@ -2,18 +2,17 @@
 ### Table of Contents:
 1. [Naming conventions for Spider](#naming-conventions-for-spider)
 2. [How to write a spider?](#how-to-write-a-spider)
-3. [GenerateSpiderTemplate](#generatespidertemplate)
+3. [GenerateSpiderTemplate or GenerateAutoSpider](#generatespidertemplate-or-generateautospider)
 4. [Spider class methods](#spider-class-methods)
    1. [init method](#init-method)
    2. [download method](#download-method)
    3. [upload methods](#upload-methods)
    4. [Parse_args](#parse_args)
 5. [Auto Spider](#auto-spider)
-   1. [GenerateAutoSpider](#generateautospider)
-   2. [Inputs.csv](#inputs.csv)
-   3. [Outputs.csv](#outputs.csv)
-   4. [Call](#call)
-   5. [InitAutoSpider](#initautospider)
+   1. [Inputs.csv](#inputs.csv)
+   2. [Outputs.csv](#outputs.csv)
+   3. [Call](#call)
+   4. [InitAutoSpider](#initautospider)
 ------
 
 ## Naming conventions for Spider
@@ -68,12 +67,13 @@ For AutoSpider, check the end of the tutorial.
 
 ------
 
-## GenerateSpiderTemplate
+## GenerateSpiderTemplate or GenerateAutoSpider
 
 ------
 
-GenerateSpiderTemplate is an executable present in DAX package under dax/dax_tools/. You can call it from the terminal to generate the template of your future spider. See below for the help and the options:
+__GenerateSpiderTemplate__ or __dax_generator spider__ is an executable present in DAX package under dax/dax_tools or old_tools. You can call it from the terminal to generate the template of your future spider. See below for the help and the options:
 
+```
      XXXXX@XXXXX:~$ GenerateSpiderTemplate -h
      usage: make_preview_xnat [-h] -n NAME -v VERSION -a AUTHOR -e EMAIL -p PURPOSE
                               [-c] [-d DIRECTORY]
@@ -90,8 +90,29 @@ GenerateSpiderTemplate is an executable present in DAX package under dax/dax_too
        -c            Use Scan type Spider.
        -d DIRECTORY  Directory where the spider file will be generated. Default:
                      current directory.
+```
 
 From the template, you can fill the different functions to finalise your spider.
+
+__GenerateAutoSpider__ or d__ax_generator autospider__ is an executable present in DAX package under dax/dax_tools or old_tools. You can call it from the terminal to generate your AutoSpider. It will require to pass a inputs.csv file defining your inputs, outputs.csv file defining the outputs, and a code file corresponding to the code that needs to run in your spider. See below for the help and the options:
+
+```
+XXXXX@XXXXX:~$ GenerateAutoSpider --help
+Deprecated executable. Use dax_generator autospider instead.
+usage: GenerateAutoSpider [-h] -n NAME -v VERSION -i INPUTS_FILE -o
+                          OUTPUTS_FILE -c CODE_FILE [-d DIRECTORY]
+
+Generate your Spider .py following the dax template for spider
+
+optional arguments:
+  -h, --help       show this help message and exit
+  -n NAME          Name for Spider. e.g. fMRIQA
+  -v VERSION       Spider version, format: X.Y.Z, e.g. 1.0.0
+  -i INPUTS_FILE   Path to inputs file
+  -o OUTPUTS_FILE  Path to outputs file
+  -c CODE_FILE     Path to code template file
+  -d DIRECTORY     Directory where spider file will be written
+```
 
 ------
 
