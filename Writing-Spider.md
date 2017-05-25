@@ -390,6 +390,7 @@ if __name__ == '__main__':
 The variables defined at the beginning of the script come from the inputs.csv and are set using: ${word} where word will be the variable name in your inputs.csv 
 
 When the three files are created, you can call __GenerateAutoSpider__ or __dax_generator autospider__ to create the Spider file.
+
 ------
 
 ### InitAutoSpider
