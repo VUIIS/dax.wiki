@@ -1,15 +1,15 @@
 
 ### Table of Contents:
 1. [DAX package](#dax-package)
- 1. [How does it work?](#how-does-it-work)
- 2. [dax settings](#dax-settings)
- 3. [How to write a ProjectSettings.py file](#how-to-write-a-projectsettings-file)
+  1. [How does it work?](#how-does-it-work)
+  2. [dax settings](#dax-settings)
+  3. [How to write a ProjectSettings.py file](#how-to-write-a-projectsettings-file)
 2. [DAX executables documentation](#dax-executables-documentation)
- 1. [dax_build](#dax_build)
- 2. [dax_update_tasks](#dax_update_tasks)
- 3. [dax_launch](#dax_launch)
- 4. [dax_upload](#dax_upload)
- 5. [dax_manager](#dax_manager)
+  1. [dax_build](#dax_build)
+  2. [dax_update_tasks](#dax_update_tasks)
+  3. [dax_launch](#dax_launch)
+  4. [dax_upload](#dax_upload)
+  5. [dax_manager](#dax_manager)
 
 ------
 
