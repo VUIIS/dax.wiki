@@ -2,15 +2,16 @@
 
 ### Table of Contents:
 1. [Requirements](#requirements)
- 1. [For Linux user](#for-linux-user)
- 2. [For Mac user](#for-mac-user)
- 3. [Warnings](#warnings)
+    1. [For Linux user](#for-linux-user)
+    2. [For Mac user](#for-mac-user)
+    3. [Warnings](#warnings)
 2. [Install dax](#install-dax)
- 1. [For Linux user](#install-for-linux-user)
- 2. [For Mac user](#install-for-mac-user)
- 3. [No Sudo Access](#no-sudo-access)
-3. [Verify the installation](#verify-the-installation)
-4. [Programming in python](#programming-in-python)
+    1. [For Linux user](#install-for-linux-user)
+    2. [For Mac user](#install-for-mac-user)
+    3. [No Sudo Access](#no-sudo-access)
+3. [Set up DAX](#set-up-dax)
+4. [Verify the installation](#verify-the-installation)
+5. [Programming in python](#programming-in-python)
 
 ------
 
@@ -235,6 +236,54 @@ Run your configuration file to apply the changes:
     . ~/.profile   
     #or for bashrc
     . ~/.bashrc
+
+------
+
+## Set up DAX
+
+------
+
+When you install dax, a lot of new executables will be available (see [dax_setup](DAX-Executables) ). Dax comes with a lof of settings that can be edited by the user. The executable __dax_setup__ will allow you to edit those settings.
+
+Run __dax_setup__ or __dax setup__ from a terminal and it will ask you if you want to edit each sections of the init file (see below for an example). The different sections and the tags are described under dax_setup definition.
+
+```
+dax setup
+########## DAX_SETUP ##########
+Script to setup the ~/.dax_settings.ini files for your dax installation.
+
+Settings file ~/.dax_settings.ini found.
+
+Do you want to edit it? [yes/no] yes
+Starting to config the dax_settings.ini file:
+  - Section: admin
+    Do you want to set/modify the section [admin] in the settings file? [yes/no] yes
+Please enter your home directory:
+Please enter email address for admin. All emails will get sent here:
+Please enter the SMTP host associated to your email address:
+Please enter an email address where emails should be sent from:
+Please enter the password associated to your email address:
+Please enter the xsitypes you would like DAX to access in your XNAT instance:
+  - Section: cluster
+    Do you want to set/modify the section [cluster] in the settings file? [yes/no] yes
+Do you want to use specific templates settings from DAX? [yes/no] yes
+Which cluster are you using? [1.SGE 2.SLURM 3.MOAB] 1
+Warning: You can edit the cluster templates files at any time in ~/.dax_templates/
+Please enter the hostname of the server to run dax on:
+Please enter where the data should be stored on the node:
+Please enter the maximum number of jobs that should run at once:
+Please enter directory where data will get copied to for upload:
+Please enter max days before re-running dax_build on a session:
+Please enter launcher type:
+Do you want to skip last update?:
+  - Section: code_path
+    Do you want to set/modify the section [code_path] in the settings file? [yes/no] no
+  - Section: dax_manager
+    Do you want to set/modify the section [dax_manager] in the settings file? [yes/no] no
+
+0 error(s) -- dax_setup done.
+########## END ##########
+```
 
 ------
 
