@@ -1,15 +1,15 @@
 
 ### Table of Contents:
 1. [List of the tools](#list-of-the-tools)
- 1. [XnatCheckLogin](#xnatchecklogin)
- 3. [Xnatquery](#xnatquery)
- 4. [Xnatinfo](#xnatinfo)
- 5. [Xnatcheck](#xnatcheck)
- 6. [Xnatdownload](#xnatdownload)
- 7. [Xnatupload](#xnatupload)
- 8. [Xnatreport](#xnatreport)
- 9. [XnatSwitchProcessStatus](#xnatswitchprocessstatus)
- 10. [Xnatsessionupdate](#xnatsessionupdate)
+   1. [XnatCheckLogin](#xnatchecklogin)
+   2. [Xnatquery](#xnatquery)
+   3. [Xnatinfo](#xnatinfo)
+   4. [Xnatcheck](#xnatcheck)
+   5. [Xnatdownload](#xnatdownload)
+   6. [Xnatupload](#xnatupload)
+   7. [Xnatreport](#xnatreport)
+   8. [XnatSwitchProcessStatus](#xnatswitchprocessstatus)
+   9. [Xnatsessionupdate](#xnatsessionupdate)
 
 ------
 
