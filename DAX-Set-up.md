@@ -4,9 +4,9 @@
 1. [What is dax_setup?](#what-is-dax_setup)
 2. [Setting up XNAT credentials](#setting-up-xnat-credentials)
 3. [DAX setup](#setting-up-dax-for-the-cluster)
- 1. [Admin section](#admin)
- 2. [Cluster section](#cluster)
- 3. [Redcap section](#redcap)
+   1. [Admin section](#admin)
+   2. [Cluster section](#cluster)
+   3. [Redcap section](#redcap)
 
 ------
 
@@ -18,11 +18,7 @@ Dax requires some variables to be set on your computer, depending on the purpose
 
 ## Setting up XNAT credentials
 
-You will need to setup your credentials to be able to use the different executables and connect to XNAT via Rest API calls. dax_setup will ask you to enter the host for XNAT (http(s)://xnat-url), your username, and your password. Please run the following command to set up the variables on the terminal you are using:
-
-    source ~/.xnat_profile
-
-This command line should be add to your ~/.bash_profile by dax_setup.
+You will need to setup your credentials to be able to use the different executables and connect to XNAT via Rest API calls. __XnatCheckLogin__ will help you to set your XNAT information into a NETRC file. Several XNAT Host can be set but only one username can be saved per host. Follow the instruction provided by the executable to save your data. It will ask if you want to save your XNAT HOST as default HOST. If you do so, it means that the script will set XNAT_HOST env variable in your bashrc/profile to the host selected. You won't need to use --host option for the different Xnat_tools.
 
 ## Setting up Dax for the cluster
 
