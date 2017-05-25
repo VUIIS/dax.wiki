@@ -2,12 +2,12 @@
 ### Table of Contents:
 1. [What is a ProjectSettingsFile?](#what-is-a-projectsettingsfile)
 2. [How to write a ProjectSettingsFile?](#how-to-write-a-projectsettingsfile)
- 1. [Use GenerateSettingsTemplate](#use-generatesettingstemplate)
- 2. [imports](#imports)
- 3. [Create modules](#create-modules)
- 4. [Create processors](#create-processors)
- 5. [Associate modules-processors to project](#associate-modules-processors-to-project)
- 6. [Create launcher](#create-launcher)
+   1. [Use GenerateSettingsTemplate](#use-generatesettingstemplate)
+   2. [imports](#imports)
+   3. [Create modules](#create-modules)
+   4. [Create processors](#create-processors)
+   5. [Associate modules-processors to project](#associate-modules-processors-to-project)
+   6. [Create launcher](#create-launcher)
 
 ------
 
