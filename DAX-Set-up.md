@@ -2,7 +2,7 @@
 
 ### Table of Contents:
 1. [What is dax_setup?](#what-is-dax_setup)
-2. [Setting up XNAT credentials] (#setting-up-xnat-credentials)
+2. [Setting up XNAT credentials](#setting-up-xnat-credentials)
 3. [DAX setup](#setting-up-dax-for-the-cluster)
  1. [Admin section](#admin)
  2. [Cluster section](#cluster)
