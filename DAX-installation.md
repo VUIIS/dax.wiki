@@ -10,8 +10,9 @@
     2. [For Mac user](#install-for-mac-user)
     3. [No Sudo Access](#no-sudo-access)
 3. [Set up DAX](#set-up-dax)
-4. [Verify the installation](#verify-the-installation)
-5. [Programming in python](#programming-in-python)
+4. [Set up your logins for Xnat tools](#set-up-your-logins-for-xnat-tools)
+5. [Verify the installation](#verify-the-installation)
+6. [Programming in python](#programming-in-python)
 
 ------
 
@@ -243,7 +244,7 @@ Run your configuration file to apply the changes:
 
 ------
 
-Dax will need to be set up on your computer if you are looking into running pipelines on a cluster and store results on a XNAT instances. If you are just looking into using Xnat_tools or the XnatUtils function, you can skip this step.
+Dax will need to be set up on your computer if you are looking into running pipelines on a cluster and store results on XNAT. If you are just looking into using Xnat_tools or the XnatUtils function, you can skip this step.
 
 When you install dax, a lot of new executables will be available (see [dax_setup](DAX-Executables) ). Dax comes with a lof of settings that can be edited by the user. The executable __dax_setup__ will allow you to edit those settings.
 
@@ -286,6 +287,14 @@ Do you want to skip last update?:
 0 error(s) -- dax_setup done.
 ########## END ##########
 ```
+
+------
+
+## Set up your logins for Xnat tools
+
+------
+
+To use the Xnat_tools, you will need to save your XNAT logins into daxnetrc file. To do so, you can use the __XnatCheckLogin__ executable and follow the instructions provided by the script. Several pairs host/username can be saved.
 
 ------
 
