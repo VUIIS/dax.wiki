@@ -252,22 +252,167 @@ In the case of a scan spider, you will have as well the following argument:
 
 ------
 
-### GenerateAutoSpider
-
-
-
-------
-
 ### Inputs.csv
+
+Inputs.csv is one of the inputs for the __GenerateAutoSpider__ or __dax_generator autospider__ script. It defines the inputs for your spider. Those inputs will be translated into variables and parse_arguments for your spider. For example, below is an inputs.csv file:
+
+```
+t1,FILE,MPRAGE/T1 File to process with GIF
+dbt,PATH,gif-based database xml file
+gif,PATH,Path to Gif python script perform_gif_propagation.py
+omp,STRING,number of core use by reg_aladin,F
+working_dir,PATH,working directory for temp files,F
+```
+
+Each line represents an input:
+* first value = variable name. It will be used as the argument for the options in your spider parser as well as the value in your code file.
+* second value = type of input. There are 5 types.
+```
+FILE   : full path to the input file to copied. XNAT path or local path.
+DIR    : full path to a directory that will be copied.
+PATH   : full path for an executable or a resource. Won't be copied.
+STRING : regular string
+INT    : regular integer
+```
+* third value is the definition of the input for the arg_parser
+* if there is a fourth value set to F, the input is not required.
 
 ------
 
 ### Outputs.csv
 
+Outputs.csv is another of the inputs for the __GenerateAutoSpider__ or __dax_generator autospider__ script. It defines the outputs for your spider. Those outputs need to be present in your job directory. For example, below is an outputs.csv file for a pipeline named GIF:
+
+```
+GIF_parcellation.pdf,FILE,PDF
+*bias_corrected.nii.gz,FILE,BIAS_COR
+*brain.nii.gz,FILE,BRAIN
+*labels.nii.gz,FILE,LABELS
+*prior.nii.gz,FILE,PRIOR
+*seg.nii.gz,FILE,SEG
+*tiv.nii.gz,FILE,TIV
+*volumes.csv,FILE,STATS
+```
+
+Each line represents an output:
+* first value = path of the file in the job dir.
+* second value = type of input. There are 2 types.
+```
+FILE : full path to the input file to copied. XNAT path or local path.
+DIR  : full path to a directory that will be copied.
+```
+* third value is the name of the resource where it will be uploaded on XNAT assessors.
+* if there is a fourth value set to F, the outputs is not required, meaning if it does not exist, the spider won't give you an error.
+
 ------
 
 ### Call
 
+call.{EXT} is the last inputs for the __GenerateAutoSpider__ or __dax_generator autospider__ script. It defines the process to execute in your spider. It can be a matlab file (EXT=.m), a python file (.py), a bash file (.sh), or a ruby file (.rb). For example, below is a call.py file for a pipeline that calls an executable:
+
+```
+import os
+import glob
+from dax import spiders, XnatUtils
+
+
+JOB_DIR = '${temp_dir}'
+GAD_FILE = '${gad}'
+VESSEL_FILE = '${vessel}'
+NIFTYPIPE_EXE = '${exe}'
+OPENMP_CORE = '${omp}'
+WORKING_DIR = '${working_dir}'
+EXE_CMD = '''{exe_path} \
+--ref {gad} \
+--vessels {vessels} \
+--output {output} \
+--no_qsub \
+--remove_tmp \
+--n_procs 1 \
+{omp} \
+{wdir}'''
+OMP = '''--openmp_core {number_core}'''
+WDIR = '''--working_dir '{working_dir}' '''
+
+
+def main():
+    """ Main function."""
+    if WORKING_DIR != 'None' and not os.path.exists(WORKING_DIR):
+        os.makedirs(WORKING_DIR)
+
+    if XnatUtils.executable_exists(NIFTYPIPE_EXE):
+        _omp = ''
+        _wd = ''
+        if OPENMP_CORE is not None and OPENMP_CORE != 'None':
+            _omp = OMP.format(number_core=OPENMP_CORE)
+        if WORKING_DIR is not None and WORKING_DIR != 'None':
+            _wd = WDIR.format(working_dir=WORKING_DIR)
+
+        cmd = EXE_CMD.format(exe_path=NIFTYPIPE_EXE,
+                             gad=GAD_FILE,
+                             vessels=VESSEL_FILE,
+                             output=JOB_DIR,
+                             omp=_omp,
+                             wdir=_wd)
+        os.system(cmd)
+        make_pdf()
+    else:
+        raise Exception("Error: executable %s not found" % (NIFTYPIPE_EXE))
+
+
+def make_pdf():
+    """Method to make the PDF for the spider.
+
+    :return: None
+    """
+    # PDF pages:
+    pdf = os.path.join(JOB_DIR, 'vessels2gad.pdf')
+
+    # Images outputs:
+    images = [GAD_FILE]
+    images.extend(glob.glob(os.path.join(JOB_DIR, '*.nii.gz')))
+
+    labels = dict()
+    for ind in range(len(images)):
+        if ind == 0:
+            labels[str(ind)] = 'Reference'
+        else:
+            labels[str(ind)] = 'Vessel {0}'.format(str(ind))
+
+    spiders.plot_images(pdf, 1, images, 'Vessel to Gad Registration Pipeline',
+                        image_labels=labels)
+
+
+if __name__ == '__main__':
+    main()
+```
+
+The variables defined at the beginning of the script come from the inputs.csv and are set using: ${word} where word will be the variable name in your inputs.csv 
+
+When the three files are created, you can call __GenerateAutoSpider__ or __dax_generator autospider__ to create the Spider file.
 ------
 
 ### InitAutoSpider
+
+To facilitate the creation of those files, we added an exectuable to dax called __InitAutoSpider__. This exe will generate all those files in a folder as well as a genspider.sh and a test.sh to generate the spider and test it. You will need to write down the code file and the test.sh file to finalize the spider. 
+
+The command __sh genspider.sh__ will generate your AutoSpider.
+
+See below for the help on __InitAutoSpider__:
+
+```
+InitAutoSpider --help
+usage: InitAutoSpider [-h] -n NAME [-v VERSION] [-d DIRECTORY]
+                      [-e {bash,python,matlab,ruby}]
+
+Start a folder for a new Spider using AutoSpider template and create all the
+files needed.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -n NAME               Name for Spider. e.g. fMRIQA
+  -v VERSION            Spider version, format: X.Y.Z. Default: 1.0.0
+  -d DIRECTORY          Directory where the folder will be created.
+  -e {bash,python,matlab,ruby}
+                        Type of programming language for executable.
+```
