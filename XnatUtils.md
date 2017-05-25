@@ -19,6 +19,10 @@
    5. [Methods for Processors using cached classes](#methods-for-processors-using-cached-classes)
    6. [Other Methods](#other-methods)
 
+To see a more up to date documentation of XnatUtils functions, please look at the following link:
+
+[![Documentation Status](https://readthedocs.org/projects/dax/badge/?version=master)](http://dax.readthedocs.org/en/master/?badge=master)
+
 -------
 
 ## Conventions
