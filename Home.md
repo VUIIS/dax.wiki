@@ -8,7 +8,7 @@
 Distributed Automation on XNAT (DAX) is a python package developed at Vanderbilt University, Nashville, TN, USA. It's available on github at the address: https://github.com/VUIIS/dax . See the different tutorials bellow to learn more about this package and how to use it.
 
 Dax has three purposes or three types of users:
-* Users that want to use the [Xnat_tools](XNAT-tools) executable developed in this package.
+* Users that want to use the [Xnat_tools](XNAT-tools) executable developed in this package to download, upload, manage data on XNAT.
 * Python developers that want to interact with XNAT via Rest API calls and python (pyxnat). A lot of useful functions are available in [XnatUtils](XnatUtils).
 * Users that want to run pipelines on a cluster via DAX and store results on XNAT.
 
