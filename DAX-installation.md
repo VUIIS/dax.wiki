@@ -294,7 +294,7 @@ Do you want to skip last update?:
 
 ------
 
-To use the Xnat_tools, you will need to save your XNAT logins into daxnetrc file. To do so, you can use the __XnatCheckLogin__ executable and follow the instructions provided by the script. Several XNAT hosts can be saved but only one user per host can be saved.
+To use the Xnat_tools, you will need to save your XNAT logins into daxnetrc file. To do so, you can use the __XnatCheckLogin__ executable and follow the instructions provided by the script. Several XNAT hosts can be set but only one user per host can be saved.
 
 ------
 
