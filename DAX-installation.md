@@ -243,9 +243,9 @@ Run your configuration file to apply the changes:
 
 ------
 
-When you install dax, a lot of new executables will be available (see [dax_setup](DAX-Executables) ). Dax comes with a lof of settings that can be edited by the user. The executable __dax_setup__ will allow you to edit those settings.
+When you install dax, a lot of new executables will be available (see [dax_setup](DAX-Executables) ). Dax comes with a lof of settings that can be edited by the user. The executable __dax_setup__ will allow you to edit those settings. You should probably set up dax if you want to use it to run pipelines on your cluster.
 
-Run __dax_setup__ or __dax setup__ from a terminal and it will ask you if you want to edit each sections of the init file (see below for an example). The different sections and the tags are described under dax_setup definition.
+Run __dax_setup__ or __dax setup__ from a terminal and it will ask you if you want to edit each sections of the init file (see below for an example). Follow this link to learn more about [setting up DAX](DAX-Set-up).
 
 ```
 dax setup
