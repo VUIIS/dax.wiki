@@ -243,7 +243,9 @@ Run your configuration file to apply the changes:
 
 ------
 
-When you install dax, a lot of new executables will be available (see [dax_setup](DAX-Executables) ). Dax comes with a lof of settings that can be edited by the user. The executable __dax_setup__ will allow you to edit those settings. You should probably set up dax if you want to use it to run pipelines on your cluster.
+Dax will need to be set up on your computer if you are looking into running pipelines on a cluster and store results on a XNAT instances. If you are just looking into using Xnat_tools or the XnatUtils function, you can skip this step.
+
+When you install dax, a lot of new executables will be available (see [dax_setup](DAX-Executables) ). Dax comes with a lof of settings that can be edited by the user. The executable __dax_setup__ will allow you to edit those settings.
 
 Run __dax_setup__ or __dax setup__ from a terminal and it will ask you if you want to edit each sections of the init file (see below for an example). Follow this link to learn more about [setting up DAX](DAX-Set-up).
 
@@ -309,7 +311,7 @@ Now you can verify your logins by running:
 
 If you see '-->Good login', you are good to go.
 
-You are ready to use the Xnat_tools, dax executables or the spiders.
+You are ready to use the Xnat_tools, dax executables (if dax is setup) or the spiders.
 
 ------
 
