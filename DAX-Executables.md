@@ -5,13 +5,14 @@
       2. [dax settings](#dax-settings)
       3. [How to write a ProjectSettings.py file](#how-to-write-a-projectsettings-file)
 2. [DAX executables documentation](#dax-executables-documentation)
-      1. [dax_build](#dax_build-or-dax-build)
-      2. [dax_update_tasks](#dax_update_tasks-or-dax-upload)
-      3. [dax_launch](#dax_launch-or-dax-launch)
-      4. [dax_upload](#dax_upload-or-dax-upload)
-      5. [dax_test](#dax_test-or-dax-test)
-      6. [dax_setup](#dax_setup-or-dax-setup)
-      7. [dax_manager](#dax_manager)
+      1. [dax and dax_generator](#dax-and-dax_generator)
+      2. [dax_build](#dax_build-or-dax-build)
+      3. [dax_update_tasks](#dax_update_tasks-or-dax-upload)
+      4. [dax_launch](#dax_launch-or-dax-launch)
+      5. [dax_upload](#dax_upload-or-dax-upload)
+      6. [dax_test](#dax_test-or-dax-test)
+      7. [dax_setup](#dax_setup-or-dax-setup)
+      8. [dax_manager](#dax_manager)
 
 ------
 
@@ -58,7 +59,19 @@ The main executables in the DAX package are:
 * dax_test or dax test
 * dax_setup or dax setup
 
-We merged all those executables recently into one executable called dax. If you print the help, you will see:
+We merged all those executables recently into one executable called dax and all the generat* exe into dax_generator.
+
+See image below to understand the role of each executable:
+
+![XNAT_task_state2015-05-08](https://cmiclab.cs.ucl.ac.uk/CMIC/XNAT/uploads/285bd1c6dab008a75f13378ef68d43ae/XNAT_task_state2015-05-08.jpg)
+
+------
+
+### dax and dax_generator
+
+Since we started, a lot of new executables has been implemented to dax. Instead of having several executables, we started to join them into one. Both are available but in the future, only __dax__ and __dax_generator__ will be updated.
+
+__dax__ regroups all the main command for dax executables meaning building a project, updating a project, launching jobs as well as testing and setting up.
 
 ```
 dax --help
@@ -88,9 +101,35 @@ optional arguments:
 
 Each command corresponds to the same executable dax_{command}.
 
-See image below to understand the role of each executable:
+For __dax_generator__, we regrouped all the __Generate*__ executables to help the user create pipelines for dax.
 
-![XNAT_task_state2015-05-08](https://cmiclab.cs.ucl.ac.uk/CMIC/XNAT/uploads/285bd1c6dab008a75f13378ef68d43ae/XNAT_task_state2015-05-08.jpg)
+```
+dax_generator --help
+usage: dax_generator [-h]
+                     {module,spider,autospider,processor,autoprocessor,settings}
+                     ...
+
+Dax executable to help generate templates for dax files:
+- module
+- spider
+- autospider
+- processor
+- autoprocessor
+- settings
+
+positional arguments:
+  {module,spider,autospider,processor,autoprocessor,settings}
+                        dax_generator commands
+    module              Generate template for module file.
+    spider              Generate template for spider file (scan or session).
+    autospider          Generate your Spider .py following the dax template for AutoSpider
+    processor           Generate template for processor file (scan or session).
+    autoprocessor       Generate your yaml file for Autoprocessor.
+    settings            Generate template for settings file.
+
+optional arguments:
+  -h, --help            show this help message and exit
+```
 
 ------
 
