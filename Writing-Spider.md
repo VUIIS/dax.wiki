@@ -3,12 +3,17 @@
 1. [Naming conventions for Spider](#naming-conventions-for-spider)
 2. [How to write a spider?](#how-to-write-a-spider)
 3. [GenerateSpiderTemplate](#generatespidertemplate)
-3. [Spider class methods](#spider-class-methods)
+4. [Spider class methods](#spider-class-methods)
  1. [init method](#init-method)
  2. [download method](#download-method)
  3. [upload methods](#upload-methods)
  4. [Parse_args](#parse_args)
-
+5. [Auto Spider](#auto-spider)
+ 1. [GenerateAutoSpider](#generateautospider)
+ 2. [Inputs.csv](#inputs.csv)
+ 3. [Outputs.csv](#outputs.csv)
+ 4. [Call](#call)
+ 5. [InitAutoSpider] (#initautospider)
 ------
 
 ## Naming conventions for Spider
@@ -38,9 +43,9 @@ Use X=0 for development and go to version X=1 for production. "1.0.0" is the fir
 
 ------
 
-A spider was originally a python script crawling on a XNAT project and running a process. With time, it evolved to a python script to execute a process on one session or one scan from XNAT. Now, it's a class derived from the class programmed in DAX (Scan Spider or Session Spider). It possesses different methods that will be listed at the end of this tutorial
+A spider was originally a python script crawling on a XNAT project and running a process. With time, it evolved to a python script to execute a process on one session or one scan from XNAT. Now, it's a class derived from the class programmed in DAX (Scan Spider or Session Spider). It possesses different methods that will be listed at the end of this tutorial. With time, we upgraded the spider and we created the AutoSpider that simplified the process of creating a spider. You only have to worry about the process to run. Downloading and uploading to XNAT is much simpler.
 
-It's divided in three parts:
+Regular spiders are divided in three parts:
 
 * download inputs data from XNAT
 * run a process (matlab/ants/niftireg/...)
@@ -58,6 +63,8 @@ where:
 * finish() copies the data from your output folder to a Upload folder specify in your configuration file (.bashrc). To upload, you will need to use dax_upload. An other solution is to use Xnatupload and create the proper csv.
 
 The easiest way to start your spider is to use the executable GenerateSpiderTemplate from DAX. See below for more explanations.
+
+For AutoSpider, check the end of the tutorial.
 
 ------
 
@@ -217,3 +224,29 @@ The default arguments for the spider are listed below:
 In the case of a scan spider, you will have as well the following argument:
 
 * scan_label: scan label using the option -c
+
+------
+
+## AutoSpider
+
+------
+
+### GenerateAutoSpider
+
+
+
+------
+
+### Inputs.csv
+
+------
+
+### Outputs.csv
+
+------
+
+### Call
+
+------
+
+### InitAutoSpider
