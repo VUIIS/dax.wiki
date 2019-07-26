@@ -1,5 +1,4 @@
-# Latest documentation is now on readthedocs:
-# [https://dax.readthedocs.io/en/latest/](https://dax.readthedocs.io/en/latest/)
+# Latest documentation is now on readthedocs: [https://dax.readthedocs.io/en/latest/](https://dax.readthedocs.io/en/latest/)
 
 [[https://github.com/VUIIS/dax/blob/master/docs/images/dax_logo.png]]
 ***
